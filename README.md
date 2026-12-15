@@ -39,5 +39,3 @@ With `MAIL_MAILER=log` the reset link is written to `storage/logs/laravel.log`.
 ## Tests
 `php artisan test`  (uses an in-memory SQLite DB, never touches your MySQL data)
 
-
-new update comming soon....
