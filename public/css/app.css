@@ -1476,3 +1476,36 @@ input:where([type='file']):focus {
   }
 }
 
+
+
+
+/* ===== LULOPop-inspired light, playful motion theme ===== */
+:root {
+  --drink-blue: #e5f6ff;
+  --drink-cream: #fff7e8;
+  --drink-yellow: #ffd94d;
+  --drink-pink: #ffb8c8;
+  --drink-green: #c9e68b;
+  --drink-navy: #294b91;
+  --drink-ink: #17243d;
+}
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; }
+img { max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes softRise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes canFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-16px) rotate(2deg); } }
+@keyframes glowPulse { 0%,100% { opacity: .45; transform: scale(.96); } 50% { opacity: .8; transform: scale(1.04); } }
+@keyframes bubbleUp { 0% { transform: translateY(24px) scale(.7); opacity: 0; } 20% { opacity: .7; } 100% { transform: translateY(-100px) scale(1.15); opacity: 0; } }
+@keyframes buttonPop { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.animate-in, .fade-in { animation: pageFadeIn .7s ease both; }
+.reveal, .animate-rise { animation: softRise .8s cubic-bezier(.2,.8,.2,1) both; }
+.floating-product, .hero-product img, .can-visual img { animation: canFloat 5s ease-in-out infinite; will-change: transform; }
+.product-glow, .hero-glow { animation: glowPulse 6s ease-in-out infinite; }
+.btn:hover, button:hover { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+.btn:active, .buy-button:active { animation: buttonPop .25s ease; }
+.bubble, .decor-bubble { animation: bubbleUp 5s ease-in infinite; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

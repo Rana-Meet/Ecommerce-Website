@@ -14,7 +14,23 @@
 <div class="page-loader"><div class="ring"></div></div>
 
 <nav class="navbar">
-    <a href="{{ route('home') }}" class="logo">MEET'S <span>SHOP.</span></a>
+    
+        <a href="{{ route('home') }}" class="logo nexora-logo">
+            <span class="nexora-icon">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <path d="M10 38V10L38 38V10"
+                        stroke="currentColor"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+            </span>
+
+            <span class="nexora-name">
+                NEXORA<span class="nexora-shop">SHOP</span><span class="nexora-dot">.</span>
+            </span>
+        </a>
+
 
     <div class="nav-links">
         <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
@@ -40,7 +56,7 @@
                 </div>
             </div>
         @else
-            <a href="{{ route('login') }}" class="nav-link-btn">Login</a>
+            <a href="{{ route('login') }}" class="login-btn">Login</a>
         @endauth
         <a href="{{ route('cart.index') }}" class="cart-btn">🛒 Cart <span class="cart-count">{{ $cartCount }}</span></a>
         <button class="nav-toggle" type="button" aria-label="Menu">☰</button>
@@ -54,7 +70,7 @@
 <footer class="footer" id="footer">
     <div class="footer-grid">
         <div>
-            <a href="{{ route('home') }}" class="logo">MEET'S <span>SHOP.</span></a>
+            <a href="{{ route('home') }}" class="logo">Nexora <span>SHOP.</span></a>
             <p style="margin-top:14px">Discover the latest technology and electronics. Making shopping smarter, easier and better.</p>
         </div>
         <div>
