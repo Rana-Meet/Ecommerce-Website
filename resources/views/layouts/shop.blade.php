@@ -13,7 +13,7 @@
 <body>
 <div class="page-loader"><div class="ring"></div></div>
 
-<nav class="navbar">
+<nav class="navbar nexora-animated-navbar">
     
         <a href="{{ route('home') }}" class="logo nexora-logo">
             <span class="nexora-icon">
@@ -46,6 +46,10 @@
     </form>
 
     <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button"
+                aria-label="Toggle dark mode" title="Toggle theme">
+            🌙
+        </button>
         @auth
             <div class="nav-user">
                 <button type="button">👤 <span class="name">{{ \Illuminate\Support\Str::limit(auth()->user()->name, 14) }}</span></button>

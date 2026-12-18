@@ -1509,3 +1509,241 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* ==========================================
+   NEXORA SHOP - PREMIUM AUTH THEME
+   Login | Register | Forgot Password
+========================================== */
+
+:root {
+    --auth-primary: #4f46e5;
+    --auth-secondary: #2563eb;
+    --auth-dark: #172554;
+    --auth-text: #1e293b;
+    --auth-muted: #64748b;
+    --auth-bg: #f1f5ff;
+    --auth-card: #ffffff;
+    --auth-border: #dbe4f0;
+}
+
+/* Page Background */
+
+body {
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    color: var(--auth-text);
+    background: linear-gradient(
+        135deg,
+        #e0e7ff 0%,
+        #f8fafc 45%,
+        #dbeafe 100%
+    );
+}
+
+/* Auth Container */
+
+.auth-page,
+.login-page,
+.register-page,
+.forgot-password-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+}
+
+/* Main Card */
+
+.auth-card,
+.login-card,
+.register-card,
+.forgot-password-card {
+    background: var(--auth-card);
+    border: 1px solid rgba(203, 213, 225, 0.7);
+    border-radius: 22px;
+    padding: 40px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 60px rgba(37, 99, 235, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: authFadeIn 0.6s ease both;
+}
+
+.auth-card:hover,
+.login-card:hover,
+.register-card:hover,
+.forgot-password-card:hover {
+    box-shadow: 0 25px 70px rgba(37, 99, 235, 0.18);
+}
+
+/* Headings */
+
+.auth-card h1,
+.auth-card h2,
+.login-card h1,
+.register-card h1,
+.forgot-password-card h1 {
+    color: var(--auth-dark);
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.auth-card p,
+.login-card p,
+.register-card p,
+.forgot-password-card p {
+    color: var(--auth-muted);
+    line-height: 1.7;
+}
+
+/* Labels */
+
+.auth-card label,
+.login-card label,
+.register-card label,
+.forgot-password-card label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+
+.auth-card input,
+.login-card input,
+.register-card input,
+.forgot-password-card input {
+    width: 100%;
+    border: 1px solid var(--auth-border);
+    background: #f8fafc;
+    color: #0f172a;
+    border-radius: 11px;
+    padding: 13px 15px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.auth-card input:focus,
+.login-card input:focus,
+.register-card input:focus,
+.forgot-password-card input:focus {
+    border-color: var(--auth-primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+/* Primary Buttons */
+
+.auth-card button,
+.login-card button,
+.register-card button,
+.forgot-password-card button,
+.auth-card input[type="submit"] {
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(
+        135deg,
+        var(--auth-primary),
+        var(--auth-secondary)
+    );
+    color: #ffffff;
+    padding: 14px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 8px 18px rgba(79, 70, 229, 0.2);
+}
+
+.auth-card button:hover,
+.login-card button:hover,
+.register-card button:hover,
+.forgot-password-card button:hover,
+.auth-card input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(79, 70, 229, 0.3);
+    filter: brightness(1.08);
+}
+
+/* Links */
+
+.auth-card a,
+.login-card a,
+.register-card a,
+.forgot-password-card a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.auth-card a:hover,
+.login-card a:hover,
+.register-card a:hover,
+.forgot-password-card a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+/* Checkbox */
+
+.auth-card input[type="checkbox"],
+.login-card input[type="checkbox"] {
+    width: auto;
+    accent-color: #4f46e5;
+}
+
+/* Alerts */
+
+.alert,
+.alert-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+.alert-danger,
+.error-message {
+    background: #fff1f2;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+
+/* Animation */
+
+@keyframes authFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .auth-page,
+    .login-page,
+    .register-page,
+    .forgot-password-page {
+        padding: 25px 15px;
+    }
+
+    .auth-card,
+    .login-card,
+    .register-card,
+    .forgot-password-card {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+}

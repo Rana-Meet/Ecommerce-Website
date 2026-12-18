@@ -1243,3 +1243,489 @@ body.dark-mode .login-btn:hover {
         font-size: 14px;
     }
 }
+
+/* =========================================
+   NEXORA PREMIUM ANIMATED NAVBAR
+========================================= */
+
+.nexora-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    transition:
+        background 0.35s ease,
+        box-shadow 0.35s ease,
+        padding 0.35s ease;
+}
+
+/* Scroll effect */
+.nexora-navbar.scrolled {
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 8px 30px rgba(35, 72, 130, 0.10);
+}
+
+/* Navigation links */
+.nexora-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    padding: 12px 14px;
+
+    color: #34445f;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Animated underline */
+.nexora-nav-link::after {
+    content: "";
+
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+
+    width: 0;
+    height: 3px;
+
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4169bd, #f0c832);
+
+    transform: translateX(-50%);
+    transition: width 0.35s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Hover effect */
+.nexora-nav-link:hover {
+    color: #4169bd;
+    transform: translateY(-3px);
+}
+
+.nexora-nav-link:hover::after {
+    width: 75%;
+}
+
+/* Active link */
+.nexora-nav-link.active {
+    color: #4169bd;
+    font-weight: 700;
+}
+
+.nexora-nav-link.active::after {
+    width: 65%;
+}
+
+/* Logo animation */
+.nexora-logo {
+    transition: transform 0.35s ease;
+}
+
+.nexora-logo:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* Search focus animation */
+.nexora-navbar input[type="search"],
+.nexora-navbar input[name="search"] {
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.nexora-navbar input:focus {
+    border-color: #4169bd;
+    box-shadow: 0 0 0 4px rgba(65, 105, 189, 0.12);
+    transform: scale(1.02);
+    outline: none;
+}
+
+/* Login & Cart buttons */
+.nexora-navbar .login-btn,
+.nexora-navbar .cart-btn {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.nexora-navbar .login-btn:hover,
+.nexora-navbar .cart-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(65, 105, 189, 0.20);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .nexora-navbar *,
+    .nexora-navbar *::before,
+    .nexora-navbar *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   NEXORA NAVBAR - NOTICEABLE ANIMATION
+========================================= */
+
+.navbar {
+    position: sticky !important;
+    top: 0;
+    z-index: 9999;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 4px 20px rgba(45, 80, 150, 0.06);
+    transition: box-shadow 0.4s ease, background 0.4s ease;
+    animation: nexoraNavEntrance 0.8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes nexoraNavEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(-35px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Links */
+.navbar .nav-links a {
+    position: relative;
+    overflow: visible;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Sliding blue-yellow underline */
+.navbar .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    height: 3px;
+    width: 0;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #4169bd, #f5c842);
+    transition: width 0.35s cubic-bezier(.4,0,.2,1);
+}
+
+.navbar .nav-links a:hover {
+    color: #4169bd !important;
+    transform: translateY(-4px);
+}
+
+.navbar .nav-links a:hover::after {
+    width: 100%;
+}
+
+.navbar .nav-links a.active::after {
+    width: 100%;
+}
+
+/* Logo */
+.navbar .nexora-logo {
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.navbar .nexora-logo:hover {
+    transform: scale(1.07);
+    filter: drop-shadow(0 5px 8px rgba(65,105,189,0.25));
+}
+
+/* Search */
+.navbar .search-box:focus-within {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 4px rgba(65,105,189,0.15);
+}
+
+.navbar .search-box {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Login */
+.navbar .login-btn:hover {
+    background: #4169bd !important;
+    color: white !important;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(65,105,189,0.25);
+}
+
+/* Cart */
+.navbar .cart-btn:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow: 0 8px 22px rgba(65,105,189,0.3);
+}
+
+.navbar .cart-btn .cart-count {
+    transition: transform 0.3s ease;
+}
+
+.navbar .cart-btn:hover .cart-count {
+    transform: scale(1.2);
+}
+
+/* Smooth all button transitions */
+.navbar .login-btn,
+.navbar .cart-btn {
+    transition: all 0.3s ease !important;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    border: 1px solid #dce5f3;
+    border-radius: 50%;
+    background: #f5f8ff;
+    color: #315ca8;
+    font-size: 20px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.35s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(25deg) scale(1.12);
+    background: #4169bd;
+    color: white;
+    box-shadow: 0 6px 18px rgba(65,105,189,0.25);
+}
+
+/* Dark Theme */
+body.dark-mode {
+    background: #101827;
+    color: #e7edf7;
+}
+
+body.dark-mode .navbar {
+    background: rgba(17, 24, 39, 0.96);
+    color: white;
+}
+
+body.dark-mode .navbar .nav-links a {
+    color: #e7edf7;
+}
+
+body.dark-mode .navbar .nav-links a:hover {
+    color: #8db5ff !important;
+}
+
+body.dark-mode .search-box {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .search-box input {
+    background: transparent;
+    color: white;
+}
+
+body.dark-mode .footer {
+    background: #111827;
+    color: #e7edf7;
+}
+
+body.dark-mode .product-card,
+body.dark-mode .category-card,
+body.dark-mode .feature-card {
+    background: #1e293b;
+    color: #e7edf7;
+    border-color: #334155;
+}
+
+/* ===================================
+   NEXORA ADD TO CART TOAST
+=================================== */
+
+#toasts {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 99999;
+}
+
+#toasts > div {
+    background: linear-gradient(135deg, #244d96, #4169bd) !important;
+    color: #ffffff !important;
+
+    padding: 18px 24px !important;
+    min-width: 280px;
+
+    border-radius: 14px !important;
+    border: 1px solid rgba(255,255,255,0.2);
+
+    font-size: 15px !important;
+    font-weight: 600 !important;
+
+    box-shadow: 0 12px 35px rgba(30,60,120,0.3) !important;
+
+    animation: nexoraToastIn 0.45s ease both;
+}
+
+#toasts > div * {
+    color: #ffffff !important;
+}
+
+@keyframes nexoraToastIn {
+    from {
+        opacity: 0;
+        transform: translateX(60px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* =============================================
+   NEXORA SHOP - AUTH PAGES COLOR FIX + PREMIUM
+   Login | Register | Forgot Password
+============================================= */
+
+/* Page background */
+body {
+    background: linear-gradient(135deg, #dbeafe 0%, #f0f4ff 50%, #e0e7ff 100%) !important;
+    color: #172554 !important;
+}
+
+/* Authentication forms */
+body:has(input[type="password"]) form,
+body:has(input[type="email"]) form {
+    color: #1e293b !important;
+}
+
+/* Auth card */
+body:has(input[type="password"]) .card,
+body:has(input[type="email"]) .card,
+.auth-card,
+.login-card,
+.register-card,
+.forgot-password-card {
+    background: #ffffff !important;
+    border: 1px solid #dbeafe !important;
+    border-radius: 20px !important;
+    box-shadow: 0 15px 45px rgba(30, 64, 175, 0.14) !important;
+}
+
+/* Form headings */
+body:has(input[type="password"]) h1,
+body:has(input[type="password"]) h2,
+body:has(input[type="email"]) h1,
+body:has(input[type="email"]) h2 {
+    color: #172554 !important;
+    font-weight: 800 !important;
+}
+
+/* All form labels - fix faded text */
+body:has(input[type="password"]) label,
+body:has(input[type="email"]) label,
+.auth-card label,
+.login-card label,
+.register-card label,
+.forgot-password-card label {
+    color: #334155 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+/* Input fields */
+body:has(input[type="password"]) input,
+body:has(input[type="email"]) input,
+.auth-card input,
+.login-card input,
+.register-card input,
+.forgot-password-card input {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 13px 15px !important;
+    opacity: 1 !important;
+}
+
+/* Placeholder */
+body:has(input[type="password"]) input::placeholder,
+body:has(input[type="email"]) input::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* Focus effect */
+body:has(input[type="password"]) input:focus,
+body:has(input[type="email"]) input:focus {
+    background: #ffffff !important;
+    border-color: #4f46e5 !important;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15) !important;
+    outline: none !important;
+}
+
+/* Buttons */
+body:has(input[type="password"]) button,
+body:has(input[type="email"]) button,
+body:has(input[type="password"]) input[type="submit"],
+body:has(input[type="email"]) input[type="submit"] {
+    background: linear-gradient(135deg, #4338ca, #2563eb) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2) !important;
+    transition: all 0.25s ease !important;
+    opacity: 1 !important;
+}
+
+/* Button hover */
+body:has(input[type="password"]) button:hover,
+body:has(input[type="email"]) button:hover,
+body:has(input[type="password"]) input[type="submit"]:hover,
+body:has(input[type="email"]) input[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    filter: brightness(1.1) !important;
+    box-shadow: 0 12px 25px rgba(37, 99, 235, 0.3) !important;
+}
+
+/* Links */
+body:has(input[type="password"]) a,
+body:has(input[type="email"]) a {
+    color: #4338ca !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+
+body:has(input[type="password"]) a:hover,
+body:has(input[type="email"]) a:hover {
+    color: #1d4ed8 !important;
+}
+
+/* Description text */
+body:has(input[type="password"]) p,
+body:has(input[type="email"]) p {
+    color: #64748b !important;
+    opacity: 1 !important;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body:has(input[type="password"]) .card,
+    body:has(input[type="email"]) .card,
+    .auth-card,
+    .login-card,
+    .register-card {
+        border-radius: 15px !important;
+    }
+}
